@@ -1,0 +1,765 @@
+/* src/index.css - Tailwind + site wide UI rules */
+
+/* Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Theme variables --- */
+:root {
+  --brand-500: #0f62ff;
+  --brand-600: #0b53d5;
+  --muted: #6b7280;
+  --panel-gap: 4rem;
+  --auth-width: 560px;
+}
+
+/* --- Base resets --- */
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  @apply bg-white text-gray-800 antialiased;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  scroll-behavior: smooth;
+}
+
+/* ---------- Split hero layout (Login/Register hero) ---------- */
+.split-hero {
+  min-height: 88vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+@media (max-width: 1024px) {
+  .split-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* right image with diagonal clip & dark gradient overlay */
+.right,
+.auth-right {
+  position: relative;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+.right::before,
+.auth-right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 18, 49, 0.85) 0%, rgba(7, 18, 49, 0.85) 100%);
+  z-index: 1;
+}
+@media (min-width: 1024px) {
+  .right,
+  .auth-right {
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* auth panel card */
+.auth-panel,
+.auth-card {
+  @apply bg-white p-10 md:p-12 lg:p-16;
+  width: var(--auth-width);
+  margin-left: calc(var(--panel-gap));
+  margin-top: 3.5rem;
+  margin-bottom: 3.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+@media (max-width:1024px) {
+  .auth-panel,
+  .auth-card {
+    margin: 2rem auto;
+    width: calc(100% - 2rem);
+    border-radius: 10px;
+  }
+}
+
+/* headings and small text */
+.auth-title {
+  @apply text-3xl font-semibold text-gray-900;
+}
+.auth-sub {
+  @apply text-sm text-gray-500;
+}
+
+/* role toggle */
+.role-toggle {
+  display: inline-flex;
+  background: #f3f4f6;
+  padding: 6px;
+  border-radius: 12px;
+  gap: 8px;
+}
+.role-pill {
+  @apply px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2;
+  min-width: 150px;
+  justify-content: center;
+}
+.role-active {
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-600));
+  color: white;
+  box-shadow: 0 6px 18px rgba(11, 83, 213, 0.14);
+}
+.role-inactive {
+  color: #111827;
+  background: transparent;
+}
+
+/* inputs */
+.auth-input,
+.input-lg,
+.input-single {
+  @apply w-full border border-gray-200 rounded-md px-4 py-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-200;
+  height: 48px;
+  box-sizing: border-box;
+}
+
+/* password eye */
+.pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+}
+
+/* small helpers */
+.small-muted {
+  @apply text-sm text-gray-400;
+}
+
+/* CTA */
+.cta {
+  @apply w-full text-white font-medium py-3 rounded-md inline-flex items-center justify-center;
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-600));
+  box-shadow: 0 10px 30px rgba(11, 83, 213, 0.12);
+}
+.cta .arrow {
+  @apply ml-3 inline-block transform transition-transform duration-200;
+}
+
+/* social grid */
+.social {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-3;
+}
+.social .btn {
+  @apply border border-gray-200 rounded-md py-2 flex items-center justify-center gap-3 text-sm;
+}
+
+/* hero content on right */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+.hero-title {
+  @apply text-3xl md:text-4xl font-bold text-white leading-tight;
+}
+.hero-sub {
+  @apply text-white/80 mt-3 mb-6;
+}
+
+/* counters */
+.counter {
+  @apply bg-white/10 rounded-lg p-3 text-center text-white/90;
+  min-width: 90px;
+}
+.counter .num {
+  @apply text-xl font-semibold;
+}
+.counter .lbl {
+  @apply text-xs text-white/75;
+}
+
+/* -------- Targeted UI fixes for Login/Register -------- */
+.role-pill--active {
+  background: linear-gradient(90deg, #0f62ff, #0b53d5);
+  color: white;
+  box-shadow: 0 8px 24px rgba(11, 83, 213, 0.12);
+}
+.role-pill--inactive {
+  background: transparent;
+  color: #111827;
+}
+
+/* auth card size */
+.auth-card {
+  width: 560px;
+  padding: 40px 44px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  margin: 56px 0;
+}
+
+/* big CTA with arrow */
+.auth-cta {
+  @apply w-full rounded-md py-3 text-white font-semibold;
+  background: linear-gradient(90deg, #0f62ff, #0b53d5);
+  box-shadow: 0 12px 30px rgba(11, 83, 213, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.auth-cta .cta-arrow {
+  display: inline-block;
+  margin-left: 12px;
+  transform: translateX(0);
+  transition: transform .18s ease;
+}
+.auth-cta:hover .cta-arrow {
+  transform: translateX(6px);
+}
+
+/* small white-on-dark stat boxes */
+.auth-stat {
+  @apply rounded-lg px-3 py-2 text-center bg-white/10 text-white/90;
+  min-width: 92px;
+}
+
+/* -------- Site wide modern button system -------- */
+.btn {
+  @apply inline-flex items-center justify-center gap-3 font-medium transition-transform duration-200 ease-out;
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+  border-radius: 10px;
+  padding: 0.625rem 1rem;
+  min-height: 44px;
+  line-height: 1;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateZ(0);
+}
+
+/* primary */
+.btn-primary {
+  background: linear-gradient(90deg, #0f62ff 0%, #0b53d5 100%);
+  color: white;
+  box-shadow: 0 8px 20px rgba(11, 83, 213, 0.12);
+}
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(11, 83, 213, 0.16);
+}
+.btn-primary:active {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(11, 83, 213, 0.10);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* secondary */
+.btn-secondary {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  color: #0f1724;
+  border: 1px solid rgba(15, 23, 36, 0.06);
+  box-shadow: 0 6px 18px rgba(15, 23, 36, 0.04);
+}
+
+/* outline */
+.btn-outline {
+  @apply bg-transparent;
+  color: #0f62ff;
+  border: 1px solid rgba(15, 98, 255, 0.18);
+  box-shadow: none;
+}
+.btn-outline:hover {
+  background: rgba(15, 98, 255, 0.04);
+  transform: translateY(-3px);
+}
+
+/* icon / circle */
+.btn-icon {
+  @apply inline-flex items-center justify-center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid rgba(15, 23, 36, 0.06);
+  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.04);
+}
+.btn-icon:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.06);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.75rem;
+  min-height: 36px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.btn-lg {
+  padding: 0.9rem 1.25rem;
+  min-height: 52px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+}
+
+.btn-arrow .arrow {
+  display: inline-block;
+  transition: transform .18s ease;
+}
+.btn-arrow:hover .arrow {
+  transform: translateX(6px);
+}
+.btn:focus {
+  box-shadow: 0 0 0 4px rgba(15, 98, 255, 0.12);
+}
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+/* -------- Sticky header / Navbar helpers -------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background-color: rgba(255, 255, 255, 0.85);
+  transition: box-shadow .18s ease, background-color .18s ease, transform .18s ease;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+}
+
+/* navbar overrides */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  box-shadow: none;
+}
+.navbar-scrolled {
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+.nav-item {
+  font-size: 0.95rem;
+  color: #475569;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.nav-item:hover {
+  color: #0f62ff;
+}
+.nav-item.active {
+  color: #0f62ff;
+  font-weight: 600;
+}
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: #0f62ff;
+  border-radius: 2px;
+}
+
+/* small button variants for header */
+.btn-primary-sm {
+  background: linear-gradient(to right, #2563eb, #4f46e5);
+  color: white;
+  font-size: 0.9rem;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+}
+.btn-outline-sm {
+  border: 1px solid #d0d7de;
+  font-size: 0.9rem;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  color: #475569;
+  transition: all 0.2s ease-in-out;
+}
+
+/* containers */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+@media (min-width:1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+/* responsive tweaks */
+@media (max-width: 640px) {
+  .auth-panel {
+    margin: 1.25rem;
+    padding: 1.25rem;
+  }
+  .hero-content {
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .role-pill {
+    min-width: 120px;
+  }
+}
+
+/* final small helpers */
+.text-muted {
+  color: var(--muted);
+}
+
+/* ==== Home page helpers (AlwaysApply look) ==== */
+/* Hero wrapper + gradient */
+.hero-home {
+  background:
+    radial-gradient(900px circle at 15% -20%, rgba(124,58,237,0.12), transparent 60%),
+    radial-gradient(900px circle at 85% -10%, rgba(99,102,241,0.10), transparent 60%),
+    linear-gradient(180deg, #fff 0%, #f9fafb 100%);
+  padding: 24px 0 40px 0;
+}
+
+/* Glass search bar */
+.glass-bar {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.06);
+}
+
+/* Chips inside the search bar */
+.input-chip {
+  @apply flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 w-full;
+  height: 48px;
+}
+.chip-icon { @apply text-gray-500; }
+.chip-input {
+  @apply w-full bg-transparent text-gray-800 outline-none;
+}
+
+/* Illustration extras */
+.shadow-hero {
+  box-shadow: 0 22px 50px rgba(31, 41, 55, 0.18);
+}
+.hero-bubble {
+  position: absolute; right: -20px; bottom: -20px;
+  width: 140px; height: 140px; border-radius: 9999px;
+  background: radial-gradient(circle, rgba(124,58,237,0.15), rgba(99,102,241,0.08));
+  filter: blur(6px);
+}
+
+/* Brand cards */
+.brand-card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-100 flex items-center justify-center h-16;
+}
+
+/* Footer band with soft gradient */
+.footer-band {
+  background:
+    radial-gradient(900px circle at 10% 0%, rgba(124,58,237,0.06), transparent 60%),
+    radial-gradient(900px circle at 90% 10%, rgba(99,102,241,0.06), transparent 60%),
+    #ffffff;
+  border-top: 1px solid #f1f5f9;
+}
+.footer-title { @apply text-sm font-semibold text-gray-900 mb-2; }
+.footer-list { @apply space-y-1; }
+.footer-link { @apply text-sm text-gray-600 hover:text-indigo-600 transition; }
+
+/* ======== JobCard accents & polish ======== */
+
+/* Brand badge gradients based on accent class (used by JobCard) */
+.accent-purple .brand-badge {
+  background: linear-gradient(135deg, #c4b5fd, #7c3aed);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35), 0 6px 14px rgba(0,0,0,0.08);
+  color: #fff;
+}
+.accent-pink .brand-badge {
+  background: linear-gradient(135deg, #f9a8d4, #ec4899);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35), 0 6px 14px rgba(0,0,0,0.08);
+  color: #fff;
+}
+.accent-teal .brand-badge {
+  background: linear-gradient(135deg, #6ee7b7, #10b981);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35), 0 6px 14px rgba(0,0,0,0.08);
+  color: #fff;
+}
+.accent-blue .brand-badge {
+  background: linear-gradient(135deg, #93c5fd, #3b82f6);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35), 0 6px 14px rgba(0,0,0,0.08);
+  color: #fff;
+}
+.accent-violet .brand-badge {
+  background: linear-gradient(135deg, #c4b5fd, #8b5cf6);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35), 0 6px 14px rgba(0,0,0,0.08);
+  color: #fff;
+}
+
+/* Subtle appear animation for card lists */
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+article.rounded-2xl.shadow-sm {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: cardIn 220ms ease forwards;
+}
+
+/* Mobile: stack action buttons in JobCard */
+@media (max-width: 640px) {
+  .job-actions-col { flex-direction: column; gap: 8px; }
+}
+
+/* ================= Perfect Circle Wishlist (Bookmark) ================= */
+
+/* Base circle button */
+.wishlist-btn {
+  /* enforce square box for perfect circle */
+  width: 40px;
+  height: 40px;
+  padding: 0;
+
+  /* circle */
+  border-radius: 9999px;
+
+  /* surface */
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 36, 0.08);
+  color: #6b7280; /* icon color when OFF (gray-500) */
+  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.06);
+
+  /* smoothing */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* transitions */
+  transition:
+    transform .16s ease,
+    box-shadow .18s ease,
+    color .16s ease,
+    background-color .16s ease,
+    border-color .16s ease;
+}
+
+/* Icon sizing inside the circle */
+.wishlist-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Hover/active */
+.wishlist-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(2, 6, 23, 0.10);
+}
+.wishlist-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Keyboard focus */
+.wishlist-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 4px rgba(15, 98, 255, 0.14),
+    0 8px 20px rgba(2, 6, 23, 0.08);
+}
+
+/* OFF state */
+.wishlist--off {
+  color: #6b7280;                 /* gray heart */
+  background: #ffffff;
+  border-color: rgba(15, 23, 36, 0.08);
+}
+
+/* ON state = vivid Krishna-red */
+.wishlist--on {
+  color: #ef4444;                 /* red-500 heart */
+  background: #fff1f2;            /* soft tint */
+  border-color: rgba(239, 68, 68, 0.30);
+  box-shadow: 0 10px 22px rgba(239, 68, 68, 0.18);
+}
+.wishlist--on:hover {
+  color: #dc2626;                 /* red-600 on hover */
+  background: #ffe4e6;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(239, 68, 68, 0.24);
+}
+
+/* Pop feedback when toggled ON */
+@keyframes popIn {
+  0%   { transform: scale(0.9); }
+  60%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.wishlist--on svg {
+  animation: popIn .18s ease-out;
+}
+
+/* Dark mode friendly */
+@media (prefers-color-scheme: dark) {
+  .wishlist-btn {
+    background: #0e1428;
+    border-color: #1f2a4a;
+    color: #94a3b8;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+  }
+  .wishlist--on {
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.38);
+    box-shadow: 0 10px 22px rgba(239, 68, 68, 0.22);
+  }
+  .wishlist--on:hover {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.22);
+  }
+}
+
+
+/* ===== QuickApplyModal polish ===== */
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.animate-fadeIn { animation: fadeIn .18s ease-out both; }
+.animate-slideUp { animation: slideUp .22s ease-out both; }
+
+/* Dropzone */
+.qa-dropzone {
+  border: 1px dashed #cbd5e1;              /* slate-300 */
+  border-radius: 12px;
+  padding: 16px;
+  background: linear-gradient(180deg, #ffffff, #fafbff);
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.qa-dropzone:hover {
+  border-color: rgba(59,130,246,.45);       /* indigo-500-ish */
+  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.06);
+  background: linear-gradient(180deg, #ffffff, #f6f8ff);
+}
+.qa-dropzone.drag-over {
+  border-color: rgba(59,130,246,.75);
+  box-shadow: 0 10px 24px rgba(59,130,246,.18);
+  background: linear-gradient(180deg, #eef2ff, #ffffff);
+}
+
+/* Cloud badge */
+.qa-cloud {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  color: #4338ca;                             /* indigo-700 */
+  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.06);
+}
+
+/* ===== Apply dialog overlay (gradient + glass) ===== */
+.aa-overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  /* Two-color brand gradient veil + subtle dark glass */
+  background:
+    radial-gradient(900px circle at 12% -10%, color-mix(in srgb, var(--brand-500) 20%, transparent), transparent 60%),
+    radial-gradient(900px circle at 88% -6%, color-mix(in srgb, var(--brand-600) 18%, transparent), transparent 60%),
+    rgba(0, 6, 20, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* ===== Centered dialog card ===== */
+.aa-dialog {
+  width: 92%;
+  max-width: 640px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfbff 100%);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(2, 6, 23, 0.22);
+  border: 1px solid rgba(15, 23, 36, 0.08);
+  padding: 22px 24px;
+  max-height: calc(100vh - 140px);
+  overflow: auto;
+  position: relative;
+}
+
+/* Header ribbon with brand gradient */
+.aa-dialog__ribbon {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 8px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-600));
+}
+
+/* Animations (reused by overlay) */
+@keyframes popIn {
+  from { transform: scale(.96); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.animate-popIn { animation: popIn .18s ease-out both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+.animate-fadeIn { animation: fadeIn .18s ease-out both; }
+
+
+/* Dashboard extras (paste near end of index.css) */
+
+/* subtle glass on highlighted cards */
+
+.bg-glass {
+
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.72));
+
+  backdrop-filter: blur(6px);
+
+}
+
+/* slightly larger card shadow for featured */
+
+.featured-card {
+
+  box-shadow: 0 18px 40px rgba(8, 20, 50, 0.06);
+
+}
+
+/* small pill */
+
+.pill {
+
+  padding: 6px 10px;
+
+  border-radius: 9999px;
+
+  font-weight: 600;
+
+  font-size: 12px;
+
+}
+ 
